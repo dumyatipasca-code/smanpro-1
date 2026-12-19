@@ -3,12 +3,8 @@
 PWA ini adalah "bingkai" yang membuka aplikasi Apps Script SMANPRO SATU. Isinya ikon sekolah, layar pembuka,
 dan tombol **Pasang**. Data tetap diambil langsung dari Apps Script.
 
-## 1. Isi tautan aplikasi
-Buka `index.html`, cari baris:
-
-    var URL_APLIKASI = 'https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT/exec';
-
-Ganti dengan tautan **/exec** dari **Terapkan → Kelola deployment** di Apps Script.
+## 1. Tautan aplikasi
+Tautan /exec aplikasi sudah terisi di `index.html` (variabel `URL_APLIKASI`). Ubah hanya jika membuat deployment baru.
 
 ## 2. Unggah ke GitHub
 1. Masuk ke **github.com** → **New repository** → nama `smanpro-satu` → **Public** → **Create repository**.

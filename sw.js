@@ -1,6 +1,6 @@
 /* Service worker SMANPRO SATU: menyimpan bingkai aplikasi (ikon, layar pembuka) agar cepat dibuka.
    Data sekolah tetap selalu diambil langsung dari Apps Script, tidak disimpan di sini. */
-var VERSI = 'smanpro-satu-v2';
+var VERSI = 'smanpro-satu-v3';
 var BERKAS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.png', './icons/logo.png'];
 
 self.addEventListener('install', function (e) {
