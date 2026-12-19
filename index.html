@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3D2E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SMANPRO SATU">
+<meta name="description" content="Aplikasi satu pintu SMA Negeri 1 Pronojiwo">
+<title>SMANPRO SATU</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  :root { --hijau: #0B3D2E; --emas: #D4A017; }
+  html, body { margin: 0; height: 100%; background: var(--hijau); overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #F6F4EE; padding-top: env(safe-area-inset-top); box-sizing: border-box; }
+  #splash { position: fixed; inset: 0; background: var(--hijau); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; z-index: 5; transition: opacity .3s; text-align: center; padding: 24px; }
+  #splash.hide { opacity: 0; pointer-events: none; }
+  #splash img { width: 96px; height: auto; filter: drop-shadow(0 4px 10px rgba(0,0,0,.3)); }
+  #splash h1 { margin: 0; font-size: 24px; letter-spacing: .5px; }
+  #splash p { margin: 0; font-size: 13px; color: #D9E7DF; max-width: 280px; line-height: 1.5; }
+  .loader { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(255,255,255,.25); border-top-color: var(--emas); animation: putar .9s linear infinite; }
+  @keyframes putar { to { transform: rotate(360deg); } }
+  .btn { min-height: 46px; border: 0; border-radius: 12px; padding: 0 20px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .btn.emas { background: var(--emas); color: #1C2421; }
+  .btn.garis { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.5); }
+  #offline { display: none; flex-direction: column; align-items: center; gap: 12px; }
+  #pasang { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); background: #fff; color: #1C2421; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.25); padding: 14px; display: none; align-items: center; gap: 12px; z-index: 10; max-width: 456px; margin: 0 auto; }
+  #pasang img { width: 44px; height: 44px; border-radius: 10px; }
+  #pasang .t { flex: 1; font-size: 13px; line-height: 1.4; }
+  #pasang b { display: block; font-size: 14px; }
+  #pasang .x { background: none; border: 0; font-size: 22px; color: #6B7280; width: 44px; height: 44px; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .loader { animation: none; } #splash { transition: none; } }
+</style>
+</head>
+<body>
+<div id="splash" role="status" aria-live="polite">
+  <img src="icons/logo.png" alt="Logo SMA Negeri 1 Pronojiwo">
+  <h1>SMANPRO SATU</h1>
+  <p id="pesan">Satu pintu, satu akun untuk seluruh warga SMA Negeri 1 Pronojiwo</p>
+  <div class="loader" id="loader"></div>
+  <div id="offline">
+    <p>Tidak ada koneksi internet. Aplikasi membutuhkan internet untuk mengambil data sekolah.</p>
+    <button class="btn emas" onclick="muat()">Coba lagi</button>
+  </div>
+</div>
+
+<iframe id="app" title="SMANPRO SATU" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+<div id="pasang" role="dialog" aria-label="Pasang aplikasi">
+  <img src="icons/icon-192.png" alt="">
+  <div class="t" id="pasangTeks"><b>Pasang SMANPRO SATU</b>Buka langsung dari layar utama HP, seperti aplikasi biasa.</div>
+  <button class="btn emas" id="pasangBtn">Pasang</button>
+  <button class="x" aria-label="Tutup" onclick="tutupPasang()">×</button>
+</div>
+
+<script>
+  /* ====== GANTI DENGAN TAUTAN /exec APLIKASI WEB APPS SCRIPT ====== */
+  var URL_APLIKASI = 'https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT/exec';
+  /* ================================================================== */
+
+  var frame = document.getElementById('app'), splash = document.getElementById('splash');
+  var sudahMuat = false, waktuHabis;
+
+  function muat() {
+    document.getElementById('offline').style.display = 'none';
+    document.getElementById('loader').style.display = 'block';
+    document.getElementById('pesan').textContent = 'Memuat aplikasi…';
+    if (!navigator.onLine) return gagal();
+    if (URL_APLIKASI.indexOf('GANTI_DENGAN') >= 0) {
+      document.getElementById('pesan').textContent = 'Tautan aplikasi belum diisi. Buka index.html dan isi URL_APLIKASI dengan tautan /exec.';
+      document.getElementById('loader').style.display = 'none';
+      return;
+    }
+    sudahMuat = false;
+    frame.src = URL_APLIKASI;
+    clearTimeout(waktuHabis);
+    waktuHabis = setTimeout(function () { if (!sudahMuat) siap(); }, 12000);
+  }
+  function siap() { sudahMuat = true; splash.classList.add('hide'); }
+  function gagal() {
+    splash.classList.remove('hide');
+    document.getElementById('loader').style.display = 'none';
+    document.getElementById('offline').style.display = 'flex';
+    document.getElementById('pesan').textContent = 'SMANPRO SATU';
+  }
+  frame.addEventListener('load', function () { setTimeout(siap, 400); });
+  window.addEventListener('offline', function () { if (!sudahMuat) gagal(); });
+  window.addEventListener('online', function () { if (!sudahMuat) muat(); });
+  muat();
+
+  /* ====== Service worker (ikon & layar pembuka tetap tersedia offline) ====== */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+
+  /* ====== Tombol "Pasang aplikasi" ====== */
+  var promptPasang = null, kotak = document.getElementById('pasang');
+  var terpasang = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  function bolehTampil() { try { return !terpasang && !localStorage.getItem('smanpro_pasang_tutup'); } catch (e) { return !terpasang; } }
+  function tutupPasang() { kotak.style.display = 'none'; try { localStorage.setItem('smanpro_pasang_tutup', '1'); } catch (e) {} }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); promptPasang = e;
+    if (bolehTampil()) setTimeout(function () { kotak.style.display = 'flex'; }, 2500);
+  });
+  document.getElementById('pasangBtn').addEventListener('click', function () {
+    if (promptPasang) {
+      promptPasang.prompt();
+      promptPasang.userChoice.finally(function () { promptPasang = null; kotak.style.display = 'none'; });
+    } else { tutupPasang(); }
+  });
+  window.addEventListener('appinstalled', function () { kotak.style.display = 'none'; });
+  // iPhone/iPad (Safari) tidak punya tombol pasang otomatis: tampilkan petunjuk.
+  var iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  if (iOS && bolehTampil()) {
+    document.getElementById('pasangTeks').innerHTML = '<b>Pasang SMANPRO SATU</b>Ketuk tombol <b style="display:inline">Bagikan</b> lalu pilih <b style="display:inline">Tambah ke Layar Utama</b>.';
+    document.getElementById('pasangBtn').textContent = 'Mengerti';
+    setTimeout(function () { kotak.style.display = 'flex'; }, 2500);
+  }
+</script>
+</body>
+</html>
